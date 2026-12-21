@@ -1,0 +1,13 @@
+# Scripts and src/ (summary tables, figures)
+polars>=1.0
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+lxml>=5.0
+
+# Python modeling notebooks (part1 08, part2 04)
+catboost>=1.2
+scikit-learn>=1.3
+seaborn>=0.13
+shap>=0.44
+optuna>=3.0

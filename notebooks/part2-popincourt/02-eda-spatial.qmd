@@ -3,6 +3,11 @@ title: "eda: popincourt spatial patterns"
 format: html
 ---
 
+**Objective:** Map listing density, price and booking rate across Popincourt to test whether any sub-area is a better place to invest.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
+
 ```{r library-setup}
 #| include: false
 library(tidyverse)
@@ -24,7 +29,7 @@ library(ggnewscale)
 ```{r load-data}
 #| include: false
 # load data with tidytable
-airbnb_popincourt <- fread("C:/Users/ramse/msba-courses/ds 810/airbnb-project/part-two/data/airbnb-project-paris-sampled-Popincourt.csv")
+airbnb_popincourt <- fread("../../data/raw/airbnb-project-paris-sampled-Popincourt.csv")
 
 # clean data
 airbnb_popincourt <- airbnb_popincourt %>%
@@ -290,3 +295,8 @@ ggplot() +
   ) +
   theme_minimal()
 ```
+
+
+## Conclusion
+
+High-price and high-booking listings are scattered, not concentrated: there is no exploitable "best zone" within the neighbourhood.

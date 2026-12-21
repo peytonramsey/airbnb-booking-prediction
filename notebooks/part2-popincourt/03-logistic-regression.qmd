@@ -1,3 +1,11 @@
+---
+title: "Part II · 03 Logistic regression"
+---
+
+**Objective:** An interpretable baseline for Popincourt: logistic regression of `high_booking` on price and host features.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 
 ```{r library-setup}
 #| output: false
@@ -26,7 +34,7 @@ set.seed(21)
 
 
 ```{r data-loading}
-airbnb_pop <- fread("C:/Users/ramse/msba-courses/ds 810/airbnb-project/part-two/data/airbnb-project-paris-sampled-Popincourt.csv")
+airbnb_pop <- fread("../../data/raw/airbnb-project-paris-sampled-Popincourt.csv")
 
 glimpse(airbnb_pop)
 ```
@@ -303,3 +311,7 @@ The logistic regression model achieved an AUC of **0.859** on the held-out test 
 
 This is a notable result for a baseline logistic regression with no hyperparameter tuning, suggesting the engineered features, particularly pricing variables, stay requirements, and review activity contain substantial predictive signal. The model provides a solid foundation for comparison against more complex approaches such as regularized regression or tree-based models.
 
+
+## Conclusion
+
+`log_price` is the strongest single predictor (coefficient -1.126, p < 0.001), as reported in the final report.

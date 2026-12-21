@@ -1,3 +1,11 @@
+---
+title: "Part I · 08 Final CatBoost model (Kaggle submission)"
+---
+
+**Objective:** The final national model: 75+ engineered features, a per-fold TF-IDF (5,000 terms, 1-2 grams) + TruncatedSVD (40 components) text pipeline, out-of-fold neighbourhood booking rates with Bayesian shrinkage (lambda = 30), and a CatBoost classifier trained with 5-fold stratified CV. Hyperparameters are fixed values carried over from an earlier Optuna search (that search is not part of this repo). Test predictions are averaged across folds for the Kaggle submission.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 # library import
 
 ```{python libraries}
@@ -39,7 +47,7 @@ pl.Config(tbl_rows=-1, tbl_cols=-1)
 # load and prelim clean data
 
 ```{python train-load}
-train_data = pl.read_csv("C:/Users/ramse/msba-courses/ds 810/data/airbnb-project-msba-kaggle-train.csv", null_values=["", "NA", "N/A", "n/a", "-"], infer_schema_length=0, has_header=True)
+train_data = pl.read_csv("../../data/raw/airbnb-project-msba-kaggle-train.csv", null_values=["", "NA", "N/A", "n/a", "-"], infer_schema_length=0, has_header=True)
 
 train_data.glimpse()
 ```
@@ -146,7 +154,7 @@ train_clean.glimpse()
 ```
 
 ```{python test-load}
-test_data = pl.read_csv("C:/Users/ramse/msba-courses/ds 810/data/airbnb-project-msba-kaggle-test.csv", null_values=["", "NA", "N/A", "n/a", "-"], infer_schema_length=0, has_header=True)
+test_data = pl.read_csv("../../data/raw/airbnb-project-msba-kaggle-test.csv", null_values=["", "NA", "N/A", "n/a", "-"], infer_schema_length=0, has_header=True)
 
 test_data.glimpse()
 ```
@@ -1262,7 +1270,7 @@ def license_signals(df: pl.DataFrame) -> pl.DataFrame:
 
 train_clean = license_signals(train_clean)
 test_clean  = license_signals(test_clean)
-train_clean.write_csv("train_clean_for_r.csv")
+train_clean.write_csv("../../data/processed/train_clean_for_r.csv")
 ```
 
 ```{python conversion-rate-features}
@@ -1562,6 +1570,11 @@ print(shap_direction.to_string())
 import pandas as pd
 
 sub_oof = pd.DataFrame({"unique_id": test_ids, "high_booking": test_pred})
-sub_oof.to_csv("submission-catboost-oof-avg.csv", index=False)
+sub_oof.to_csv("../../outputs/submission-catboost-oof-avg.csv", index=False)
 print("Wrote submission-catboost-oof-avg.csv")
 ```
+
+
+## Conclusion
+
+This pipeline produced the final Kaggle submission, which scored **AUC 0.8668** on the private leaderboard and **placed 1st**. The score comes from the Kaggle leaderboard; the notebook writes the submission file but cannot score it locally, because test labels are not public.

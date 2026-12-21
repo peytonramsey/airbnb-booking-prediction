@@ -1,3 +1,11 @@
+---
+title: "Part I · 01 Initial EDA"
+---
+
+**Objective:** First look at the Kaggle train and test files: shapes, missingness and the `high_booking` target, before any cleaning.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 ```{r}
 #| output: false
 # libraries
@@ -15,7 +23,7 @@ set.seed(21)
 
 ```{r}
 # load data using 'tidytable'
-airbnb_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-test.csv")
+airbnb_data <- fread("../../data/raw/airbnb-project-msba-kaggle-test.csv")
 head(airbnb_data)
 glimpse(airbnb_data)
 colSums(is.na(airbnb_data))
@@ -42,7 +50,7 @@ ncol(airbnb_data_clean)
 
 ```{r}
 # load train data
-train_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-train.csv")
+train_data <- fread("../../data/raw/airbnb-project-msba-kaggle-train.csv")
 
 # apply same cleaning pipeline as test set
 train_clean <- train_data %>%
@@ -64,7 +72,7 @@ ncol(train_clean)
 library(vetiver)
 library(pins)
 
-board <- board_folder("C:/Users/ramse/msba-courses/ds 810/airbnb-project/part-one/models/airbnb-lightgbm", versioned = TRUE)
+board <- board_folder("../../outputs/models/airbnb-lightgbm", versioned = TRUE)
 
 pin_list(board)
 

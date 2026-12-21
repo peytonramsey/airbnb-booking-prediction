@@ -1,0 +1,7 @@
+Host Type,min_30_flag,Avg Booking Rate,Avg Price
+Casual,False,41.9%,$97
+Casual,True,69.7%,$81
+Semi-pro,False,26.4%,$112
+Semi-pro,True,38.5%,$79
+Commercial,False,12.4%,$148
+Commercial,True,6.3%,$123

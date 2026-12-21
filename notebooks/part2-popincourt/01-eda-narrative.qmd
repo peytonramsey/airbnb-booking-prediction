@@ -3,6 +3,11 @@ title: "eda: popincourt narrative exploration"
 format: html
 ---
 
+**Objective:** Answer the three Popincourt research questions with descriptive analysis: is price the main lever, does host type matter beyond price, and does location within the neighbourhood matter?
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
+
 ```{r}
 #| include: false
 library(tidyverse)
@@ -30,7 +35,7 @@ library(rnaturalearth)
 
 ```{r}
 # load data with tidytable
-airbnb_popincourt <- fread("C:/Users/ramse/msba-courses/ds 810/airbnb-project/part-two/data/airbnb-project-paris-sampled-Popincourt.csv")
+airbnb_popincourt <- fread("../../data/raw/airbnb-project-paris-sampled-Popincourt.csv")
 
 # clean data
 airbnb_popincourt <- airbnb_popincourt %>%
@@ -759,3 +764,8 @@ The interpretation is straightforward: the medium-term rental market is real in 
 For the investor: the minimum_nights feature belongs in the final model, and the interaction between `min_30_flag` and `host_type` is worth testing explicitly. The flag is not directionally bad - in fact it is the single highest-booking configuration in the data - but only for hosts who price it correctly.
 
 ---
+
+
+## Conclusion
+
+Price tiers show a monotonic 32-point booking spread (54.3% budget vs 22.1% premium); commercial hosts underperform casual hosts at every price tier; and spatial clusters explain almost nothing (correlation 0.018). Numbers as reported in `05-final-report.qmd`.

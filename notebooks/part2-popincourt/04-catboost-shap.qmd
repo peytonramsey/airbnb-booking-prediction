@@ -3,6 +3,11 @@ title: "popincourt catboost classifier"
 format: html
 ---
 
+**Objective:** Apply the Part I CatBoost framework to Popincourt (44 tabular features, no text, depth 9) and use SHAP to rank what drives predicted booking.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
+
 # library import
 
 ```{python libraries}
@@ -30,7 +35,7 @@ pl.Config(tbl_rows=-1, tbl_cols=-1)
 
 ```{python load-data}
 df_raw = pl.read_csv(
-    "C:/Users/ramse/msba-courses/ds 810/airbnb-project/part-two/data/airbnb-project-paris-sampled-Popincourt.csv",
+    "../../data/raw/airbnb-project-paris-sampled-Popincourt.csv",
     null_values=["", "NA", "N/A", "n/a", "-"],
     infer_schema_length=0,
     has_header=True,
@@ -466,7 +471,7 @@ holdout_pred  = (holdout_proba >= 0.5).astype(int)
 
 auc = roc_auc_score(y_holdout, holdout_proba)
 print(f"Holdout ROC AUC:  {auc:.5f}")
-print(f"US Kaggle AUC:    0.86071  (Part I national baseline)")
+print(f"US Kaggle AUC:    0.86071  (Part I leaderboard score at the time of this analysis; final: 0.8668)")
 print(f"\nClassification report (threshold = 0.50):")
 print(classification_report(y_holdout, holdout_pred, target_names=["low_booking", "high_booking"]))
 ```
@@ -596,3 +601,8 @@ print("  - distance_to_* features rank 19–27: geography picks up weak signal b
 print("  - min_30_flag is near-zero (#42): regulatory mechanism not independently predictive")
 print("    after reviews_per_month and minimum_nights are already in the model.")
 ```
+
+
+## Conclusion
+
+Holdout ROC AUC 0.966; F1 0.882 at the F1-maximizing threshold of 0.54. Two caveats on that AUC: early stopping uses the same holdout set it is scored on, and the split is by row, so one listing's monthly snapshots can fall on both sides. Treat 0.966 as optimistic. The SHAP ranking is the more useful output: after two data artifacts, reviews per month and three price features lead, and host type still ranks #11.

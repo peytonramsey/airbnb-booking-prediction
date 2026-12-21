@@ -1,3 +1,11 @@
+---
+title: "Part I · 04 Feature engineering (R)"
+---
+
+**Objective:** Prototype the feature groups (regulatory, pricing, host quality, amenities, text completeness) that were later ported to the final Python pipeline.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 
 **Features to add/tidbits to know:**
 
