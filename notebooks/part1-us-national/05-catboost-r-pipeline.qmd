@@ -1,3 +1,11 @@
+---
+title: "Part I · 05 CatBoost in R"
+---
+
+**Objective:** First end-to-end CatBoost model in R on the engineered features, producing a Kaggle submission file.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 
 ```{r pre-select-features}
 # looking into both df's to see what i actually need from them
@@ -352,7 +360,7 @@ submission <- tibble(
   high_booking = test_preds
 )
 
-write_csv(submission, "submission-catboost-v7.csv")
+write_csv(submission, "../../outputs/submission-catboost-v7.csv")
 
 ```
 
@@ -385,3 +393,8 @@ final_fit_wf <- fit(wf, data = train_data)
 v <- vetiver_model(final_fit_wf, model_name = "airbnb-catboost-v7")
 
 ```
+
+
+## Conclusion
+
+Superseded by the Python pipeline in `08-catboost-final-model.qmd`, which moved TF-IDF and neighbourhood encodings inside the cross-validation folds.

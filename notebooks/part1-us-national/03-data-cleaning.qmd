@@ -1,3 +1,11 @@
+---
+title: "Part I · 03 Data cleaning (R)"
+---
+
+**Objective:** Standardize the many spellings of missing values, parse price and percentage strings, and apply domain-informed imputation (studios have 0 bedrooms, beds = ceil(accommodates / 2), and so on).
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 
 ```{r check-na-strings}
 # different na string spellings

@@ -1,0 +1,28 @@
+[project]
+name = "airbnb-booking"
+version = "1.0.0"
+description = "Airbnb high-booking prediction (US) and Popincourt, Paris investor study"
+requires-python = ">=3.10"
+authors = [{ name = "Peyton Ramsey" }]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "D"]
+ignore = ["D203", "D213", "D413"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

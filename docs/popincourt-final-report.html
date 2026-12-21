@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Group 4: Peyton Ramsey, Ashlyn Smith, Farzaneh Farhoodi">
+<meta name="dcterms.date" content="2026-05-01">
+
+<title>Gentrification and the Airbnb Investor: A Data Analysis of Popincourt, Paris</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="popincourt-final-report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="popincourt-final-report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="popincourt-final-report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="popincourt-final-report_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="popincourt-final-report_files/libs/quarto-html/popper.min.js"></script>
+<script src="popincourt-final-report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="popincourt-final-report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="popincourt-final-report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="popincourt-final-report_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="popincourt-final-report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="popincourt-final-report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="popincourt-final-report_files/libs/bootstrap/bootstrap-4d7f0bce1131f3e5f9547cd857cfbfc8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary"><span class="header-section-number">1</span> Executive Summary</a></li>
+  <li><a href="#central-question-and-gentrification-context" id="toc-central-question-and-gentrification-context" class="nav-link" data-scroll-target="#central-question-and-gentrification-context"><span class="header-section-number">2</span> Central Question and Gentrification Context</a></li>
+  <li><a href="#dataset-and-methodology" id="toc-dataset-and-methodology" class="nav-link" data-scroll-target="#dataset-and-methodology"><span class="header-section-number">3</span> Dataset and Methodology</a>
+  <ul class="collapse">
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data"><span class="header-section-number">3.1</span> Data</a></li>
+  <li><a href="#feature-engineering-key-popincourt-specific-additions" id="toc-feature-engineering-key-popincourt-specific-additions" class="nav-link" data-scroll-target="#feature-engineering-key-popincourt-specific-additions"><span class="header-section-number">3.2</span> Feature Engineering (key Popincourt-specific additions)</a></li>
+  <li><a href="#model" id="toc-model" class="nav-link" data-scroll-target="#model"><span class="header-section-number">3.3</span> Model</a></li>
+  </ul></li>
+  <li><a href="#eda-findings" id="toc-eda-findings" class="nav-link" data-scroll-target="#eda-findings"><span class="header-section-number">4</span> EDA Findings</a>
+  <ul class="collapse">
+  <li><a href="#sec-price" id="toc-sec-price" class="nav-link" data-scroll-target="#sec-price"><span class="header-section-number">4.1</span> Price and Booking Rate</a></li>
+  <li><a href="#sec-hosttype" id="toc-sec-hosttype" class="nav-link" data-scroll-target="#sec-hosttype"><span class="header-section-number">4.2</span> Host Type Analysis</a></li>
+  <li><a href="#sec-geography" id="toc-sec-geography" class="nav-link" data-scroll-target="#sec-geography"><span class="header-section-number">4.3</span> Geographic Analysis</a></li>
+  <li><a href="#sec-entirehome" id="toc-sec-entirehome" class="nav-link" data-scroll-target="#sec-entirehome"><span class="header-section-number">4.4</span> Entire Home Conversion Rate by Host Type and Year</a></li>
+  <li><a href="#sec-cohort" id="toc-sec-cohort" class="nav-link" data-scroll-target="#sec-cohort"><span class="header-section-number">4.5</span> Temporal Cohort: When Did Each Host Type Enter?</a></li>
+  <li><a href="#sec-minnights" id="toc-sec-minnights" class="nav-link" data-scroll-target="#sec-minnights"><span class="header-section-number">4.6</span> Minimum Nights as Regulatory Displacement Indicator</a></li>
+  </ul></li>
+  <li><a href="#popincourt-catboost-model" id="toc-popincourt-catboost-model" class="nav-link" data-scroll-target="#popincourt-catboost-model"><span class="header-section-number">5</span> Popincourt CatBoost Model</a>
+  <ul class="collapse">
+  <li><a href="#sec-modeloverview" id="toc-sec-modeloverview" class="nav-link" data-scroll-target="#sec-modeloverview"><span class="header-section-number">5.1</span> Model Overview</a></li>
+  <li><a href="#sec-shap" id="toc-sec-shap" class="nav-link" data-scroll-target="#sec-shap"><span class="header-section-number">5.2</span> Feature Importance (SHAP)</a></li>
+  <li><a href="#sec-profiles" id="toc-sec-profiles" class="nav-link" data-scroll-target="#sec-profiles"><span class="header-section-number">5.3</span> Individual Listing Profiles</a></li>
+  <li><a href="#sec-threshold" id="toc-sec-threshold" class="nav-link" data-scroll-target="#sec-threshold"><span class="header-section-number">5.4</span> Threshold Calibration</a></li>
+  </ul></li>
+  <li><a href="#investor-recommendations" id="toc-investor-recommendations" class="nav-link" data-scroll-target="#investor-recommendations"><span class="header-section-number">6</span> Investor Recommendations</a>
+  <ul class="collapse">
+  <li><a href="#a.-pricing-strategy" id="toc-a.-pricing-strategy" class="nav-link" data-scroll-target="#a.-pricing-strategy"><span class="header-section-number">6.1</span> A. Pricing Strategy</a></li>
+  <li><a href="#b.-operating-style" id="toc-b.-operating-style" class="nav-link" data-scroll-target="#b.-operating-style"><span class="header-section-number">6.2</span> B. Operating Style</a></li>
+  <li><a href="#c.-property-selection" id="toc-c.-property-selection" class="nav-link" data-scroll-target="#c.-property-selection"><span class="header-section-number">6.3</span> C. Property Selection</a></li>
+  <li><a href="#d.-what-to-avoid" id="toc-d.-what-to-avoid" class="nav-link" data-scroll-target="#d.-what-to-avoid"><span class="header-section-number">6.4</span> D. What to Avoid</a></li>
+  </ul></li>
+  <li><a href="#methodology-notes" id="toc-methodology-notes" class="nav-link" data-scroll-target="#methodology-notes"><span class="header-section-number">7</span> Methodology Notes</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Gentrification and the Airbnb Investor: A Data Analysis of Popincourt, Paris</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Group 4: Peyton Ramsey, Ashlyn Smith, Farzaneh Farhoodi </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="executive-summary" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="executive-summary"><span class="header-section-number">1</span> Executive Summary</h2>
+<p>This analysis examines 93,578 Airbnb listing-months in Popincourt, Paris’s 11th Arrondissement, to answer a practical question for an investor: does the conventional professional Airbnb strategy work here? The answer is no. Commercial hosts — those operating six or more listings — charge an average of $144 per night and achieve an 11.5% booking rate. Casual hosts charge $96 and book at 44.2%. The worst single segment in the dataset is commercial hosts in the premium price tier, at 9.5% booking. The best is casual hosts in the budget tier, at 59.1% — a ratio of more than 6x. A Popincourt-specific CatBoost classifier trained on this data achieved a holdout AUC of 0.966, confirming that booking outcomes in this neighborhood are highly predictable from listing characteristics, and that the signals favoring casual budget operation are robust to model-level controls. The data-supported strategy for a new entrant is to price conservatively and operate with a resident-style approach. The commercial playbook produces the worst outcomes in this market.</p>
+<hr>
+</section>
+<section id="central-question-and-gentrification-context" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="central-question-and-gentrification-context"><span class="header-section-number">2</span> Central Question and Gentrification Context</h2>
+<p><strong>Central question:</strong> Is the gentrification of Popincourt causing a shift in the way Airbnb investors should approach this market, and if so, what does the data say to do instead?</p>
+<p>Popincourt is one of Paris’s most actively gentrifying neighborhoods. The area surrounding Rue Oberkampf, once known for working-class cafes and independent venues, has undergone sustained transformation over the past decade as higher-income residents, boutique businesses, and short-term rental investors have moved in. The conventional assumption in most major Airbnb markets is that professional operators capture disproportionate revenue: in Los Angeles, commercial hosts capture 65.8% of estimated revenue. In Popincourt, casual hosts capture 62.5% despite representing 77.7% of the market.</p>
+<p>The Paris municipal government imposes a 120-night annual cap on short-term rentals of primary residences. Commercial operators attempting to circumvent this constraint frequently set <code>minimum_nights = 30</code> to reclassify stays as medium-term rentals outside short-term regulation, or set <code>maximum_nights</code> to Airbnb’s default of 365 or 1,125. These patterns are visible in the data and inform both the feature engineering and the regulatory analysis below.</p>
+<p>Three sub-questions structure the analysis:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>Is price the primary lever controlling booking success?</td>
+<td>Yes. 32pp gap: budget 54.3% vs.&nbsp;premium 22.1%. log_price is the strongest logistic predictor (coeff −1.126, p&lt;0.001).</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td>Does host type independently explain booking performance, or is it a proxy for pricing behavior?</td>
+<td>Both. 6x booking gap (casual 44.2% vs.&nbsp;commercial 11.5%). Price partially confounds but host_type carries independent SHAP signal (#11 globally after all price features are controlled).</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td>Does geography within Popincourt create exploitable micro-market advantages?</td>
+<td>No.&nbsp;k-means at k=3 and k=4: only 4pp variation across clusters. Correlation 0.018. Geography is not the lever.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="dataset-and-methodology" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="dataset-and-methodology"><span class="header-section-number">3</span> Dataset and Methodology</h2>
+<section id="data" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="data"><span class="header-section-number">3.1</span> Data</h3>
+<ul>
+<li><strong>93,578</strong> listing-month observations; <strong>95</strong> columns; source: Inside Airbnb (Popincourt, <code>neighbourhood_cleansed == 'Popincourt'</code>)</li>
+<li>Target variable: <code>high_booking</code> (binary, 41.5% positive rate; 38,800 of 93,578 observations)</li>
+<li>Working set after removing zero-price entries and above-p99 outliers (p99 = $520/night): approximately <strong>86,871 rows</strong></li>
+<li>Temporal coverage: <strong>2015–2024</strong> snapshot dates (<code>date</code> column); host entry data from <strong>2008 onward</strong> (<code>host_since</code>)</li>
+</ul>
+</section>
+<section id="feature-engineering-key-popincourt-specific-additions" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="feature-engineering-key-popincourt-specific-additions"><span class="header-section-number">3.2</span> Feature Engineering (key Popincourt-specific additions)</h3>
+<p>In addition to the standard feature set carried over from the US national model, the following Popincourt-specific features were constructed:</p>
+<ul>
+<li><strong><code>host_type</code></strong> — classified from <code>host_listings_count</code>: casual (1 listing), semi-pro (2–5), commercial (6+)</li>
+<li><strong><code>distance_to_oberkampf</code>, <code>distance_to_bastille</code>, <code>distance_to_roquette</code></strong> — Haversine distances in meters to three gentrification anchor coordinates, to test whether proximity to cultural poles adds geographic signal</li>
+<li><strong><code>min_30_flag</code></strong> — binary: <code>minimum_nights ≥ 30</code>, a proxy for regulatory reclassification from short-term to medium-term rental</li>
+<li><strong><code>snapshot_year</code>, <code>cohort_year</code></strong> — year extracted from <code>date</code> and <code>host_since</code> respectively, for temporal analyses</li>
+</ul>
+</section>
+<section id="model" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="model"><span class="header-section-number">3.3</span> Model</h3>
+<p>Primary model: <strong>CatBoost classifier</strong>, matching the framework used in Part I. Rationale: native categorical handling, ordered target statistics to prevent encoding leakage, strong out-of-box performance on mixed tabular data. The Popincourt model uses an 80/20 stratified train/holdout split rather than a Kaggle-style cross-validation loop, with SHAP analysis as the primary interpretability output. Text SVD features from Part I were excluded — the goal here is investor interpretation, not AUC maximization.</p>
+<hr>
+</section>
+</section>
+<section id="eda-findings" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="eda-findings"><span class="header-section-number">4</span> EDA Findings</h2>
+<section id="sec-price" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="sec-price"><span class="header-section-number">4.1</span> Price and Booking Rate</h3>
+<p>Price is the single strongest predictor of booking outcome. The distribution is right-skewed (median $80, mean $111.50 before outlier removal); log transformation is applied for modeling.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Price Tier</th>
+<th>Avg Price/Night</th>
+<th>Avg Booking Rate</th>
+<th>N Listings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Budget (bottom third)</td>
+<td>$48.60</td>
+<td>54.3%</td>
+<td>26,266</td>
+</tr>
+<tr class="even">
+<td>Mid (middle third)</td>
+<td>$78.90</td>
+<td>43.4%</td>
+<td>29,091</td>
+</tr>
+<tr class="odd">
+<td>Premium (top third)</td>
+<td>$167.00</td>
+<td>22.1%</td>
+<td>31,514</td>
+</tr>
+</tbody>
+</table>
+<p>The 32-percentage-point spread is clean, monotonic, and statistically robust. The logistic regression coefficient on <code>log_price</code> is −1.126 (p &lt; 0.001), making it the strongest predictor in the baseline specification. In a gentrifying neighborhood where premium listings are multiplying, the budget listings are winning the actual bookings.</p>
+<blockquote class="blockquote">
+<p><strong>Plain English:</strong> In most markets, charging more means earning more. In Popincourt, charging more means booking less. A host priced at $167/night on average books at less than half the rate of one priced at $49.</p>
+</blockquote>
+</section>
+<section id="sec-hosttype" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="sec-hosttype"><span class="header-section-number">4.2</span> Host Type Analysis</h3>
+<p>Hosts were classified using <code>host_listings_count</code>: casual (1 listing), semi-pro (2–5), commercial (6+).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Host Segment</th>
+<th>% of Market</th>
+<th>Avg Booking Rate</th>
+<th>Avg Price/Night</th>
+<th>% of Total Revenue*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Casual</td>
+<td>77.7%</td>
+<td>44.2%</td>
+<td>$96</td>
+<td>62.5%</td>
+</tr>
+<tr class="even">
+<td>Semi-pro</td>
+<td>14.9%</td>
+<td>27.2%</td>
+<td>$110</td>
+<td>18.7%</td>
+</tr>
+<tr class="odd">
+<td>Commercial</td>
+<td>7.5%</td>
+<td>11.5%</td>
+<td>$144</td>
+<td>15.1%</td>
+</tr>
+</tbody>
+</table>
+<p>* Revenue proxy = price × reviews_per_month. Directional estimate; relative ordering is stable given the magnitude of differences.</p>
+<p>Commercial hosts charge 50% more than casual hosts but book at less than one-quarter the rate. Despite representing 7.5% of the market, they capture only 15.1% of estimated revenue — the opposite of markets like Los Angeles where commercial operators dominate.</p>
+<p><strong>Cross-tabulation by host type and price tier:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Host Type</th>
+<th>Price Tier</th>
+<th>N</th>
+<th>Avg Booking Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Casual</td>
+<td>Budget</td>
+<td>20,889</td>
+<td>59.1%</td>
+</tr>
+<tr class="even">
+<td>Casual</td>
+<td>Mid</td>
+<td>22,654</td>
+<td>47.9%</td>
+</tr>
+<tr class="odd">
+<td>Casual</td>
+<td>Premium</td>
+<td>21,162</td>
+<td>25.5%</td>
+</tr>
+<tr class="even">
+<td>Semi-pro</td>
+<td>Budget</td>
+<td>3,791</td>
+<td>39.4%</td>
+</tr>
+<tr class="odd">
+<td>Semi-pro</td>
+<td>Mid</td>
+<td>3,435</td>
+<td>28.6%</td>
+</tr>
+<tr class="even">
+<td>Semi-pro</td>
+<td>Premium</td>
+<td>5,158</td>
+<td>17.3%</td>
+</tr>
+<tr class="odd">
+<td>Commercial</td>
+<td>Budget</td>
+<td>798</td>
+<td>13.0%</td>
+</tr>
+<tr class="even">
+<td>Commercial</td>
+<td>Mid</td>
+<td>1,580</td>
+<td>15.6%</td>
+</tr>
+<tr class="odd">
+<td>Commercial</td>
+<td>Premium</td>
+<td>3,836</td>
+<td>9.5%</td>
+</tr>
+</tbody>
+</table>
+<p>The commercial + premium combination achieves a 9.5% booking rate — the single worst cell. Casual + budget achieves 59.1% — a 6x ratio. Critically, commercial hosts underperform casual hosts at <strong>every</strong> comparable price tier. A commercial host cannot recover their position in this market by adjusting price alone. This is why host type is expected to carry independent predictive value in the model even after controlling for pricing.</p>
+</section>
+<section id="sec-geography" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="sec-geography"><span class="header-section-number">4.3</span> Geographic Analysis</h3>
+<p>K-means clustering on latitude/longitude was run at k=3 and k=4. The correlation between cluster assignment and <code>high_booking</code> is <strong>0.018</strong> — effectively zero. Only 4 percentage points of variation in booking rate were observed across spatial clusters at either k value.</p>
+<p>Hexbin maps of average price and average booking rate across the neighborhood confirm that both signals are widely distributed rather than geographically concentrated. Listings that achieve both top-quartile price and top-quartile booking rate simultaneously are sparse and scattered — not clustered in a way that would support a geographic acquisition strategy.</p>
+<p>Gentrification anchor distances (Oberkampf, Bastille, Roquette) were computed via Haversine formula and included as model features. SHAP analysis later confirms these distances produce weak but non-zero signal (ranks 19–27 globally), consistent with the EDA verdict: geography is not a meaningful lever.</p>
+<blockquote class="blockquote">
+<p><strong>Verdict:</strong> An investor cannot target a specific sub-neighborhood of Popincourt and expect structurally higher conversion. The leverage is in pricing and operating style, not location within the neighborhood.</p>
+</blockquote>
+</section>
+<section id="sec-entirehome" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="sec-entirehome"><span class="header-section-number">4.4</span> Entire Home Conversion Rate by Host Type and Year</h3>
+<p>A common assumption in Airbnb investment analysis is that entire-home listings offer a structural advantage. This analysis tests whether that advantage holds in Popincourt and whether commercial hosts are gaining ground through entire-home acquisition.</p>
+<p><strong>Entire home share by host type:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Host Type</th>
+<th>Total Listings</th>
+<th>Entire Home</th>
+<th>% Entire Home</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Casual</td>
+<td>64,705</td>
+<td>59,226</td>
+<td>91.5%</td>
+</tr>
+<tr class="even">
+<td>Commercial</td>
+<td>6,214</td>
+<td>5,628</td>
+<td>90.6%</td>
+</tr>
+<tr class="odd">
+<td>Semi-pro</td>
+<td>12,384</td>
+<td>8,779</td>
+<td>70.9%</td>
+</tr>
+</tbody>
+</table>
+<p>Room type is not a differentiator between casual and commercial hosts — both operate at ~91% entire-home rates. The investor cannot gain an edge over casual hosts by choosing entire-home properties; casual hosts are already there.</p>
+<p>The booking rate trajectory tells the real story. Casual hosts running entire-home listings grew from 22.9% booking rate in 2016 to a peak of 67.3% in 2021, then declined to 46.0% in 2023. Commercial hosts never broke 25% in any year. The gap is structural, not cyclical — it persists across the entire dataset period regardless of price trends or broader market conditions.</p>
+<p><em>Note: 2024 data shows near-zero booking rates and inflated prices for all host types. This is a partial-year snapshot artifact, not a real market signal, and is excluded from trend interpretation.</em></p>
+<blockquote class="blockquote">
+<p><strong>Investor conclusion:</strong> Acquiring an entire home in Popincourt does not solve the commercial host problem. The product is effectively identical across host types. The performance gap comes from operating style and price.</p>
+</blockquote>
+</section>
+<section id="sec-cohort" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="sec-cohort"><span class="header-section-number">4.5</span> Temporal Cohort: When Did Each Host Type Enter?</h3>
+<p>The gentrification timeline question: was commercial underperformance caused by a recent wave of investors who haven’t yet established themselves, or is it structural?</p>
+<p>New host entry peaked in <strong>2014–2015</strong> (~820 new hosts in 2015) and has declined steadily since. This is itself a signal: Popincourt’s Airbnb market growth phase ended nearly a decade ago.</p>
+<p>More importantly, commercial hosts did <strong>not</strong> flood in during a recent wave. They entered the market at the same time as casual hosts — origins in 2009–2011 — and have always represented a small minority. By 2012, the market had settled into a stable composition that barely moved for the next decade:</p>
+<ul>
+<li><strong>~75% casual / ~20% semi-pro / ~5–8% commercial</strong> (cumulative share, 2012–2024)</li>
+</ul>
+<p>There was no commercial takeover. The commercial share of cumulative hosts stayed flat below 10% from 2012 through 2024.</p>
+<p><em>Methodology note: <code>host_type</code> is classified by current <code>host_listings_count</code>, not the count at join date. A host who entered in 2014 with one listing but now operates six would appear as “commercial” in the 2014 cohort. This retroactive reclassification slightly inflates early commercial entry counts; the structural conclusion is unchanged.</em></p>
+<blockquote class="blockquote">
+<p><strong>Investor conclusion:</strong> Commercial underperformance in Popincourt is not a recent, correctable trend. Commercial operators have been present for 15 years and have never found a way to win. This is structural market rejection.</p>
+</blockquote>
+</section>
+<section id="sec-minnights" class="level3" data-number="4.6">
+<h3 data-number="4.6" class="anchored" data-anchor-id="sec-minnights"><span class="header-section-number">4.6</span> Minimum Nights as Regulatory Displacement Indicator</h3>
+<p>The Paris 120-night annual cap on primary residence short-term rentals creates compliance pressure for operators who list frequently. Hosts who want to circumvent this cap often set <code>minimum_nights = 30</code> to reclassify stays as medium-term rentals, which fall outside short-term regulation. This analysis tests whether commercial hosts disproportionately use this workaround, and whether it helps them.</p>
+<p><strong>Baseline: share of listings with minimum_nights ≥ 30 by host type:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Host Type</th>
+<th>Total</th>
+<th>Min 30+ Count</th>
+<th>% Min 30+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Commercial</td>
+<td>6,214</td>
+<td>891</td>
+<td><strong>14.3%</strong></td>
+</tr>
+<tr class="even">
+<td>Casual</td>
+<td>64,705</td>
+<td>5,373</td>
+<td>8.3%</td>
+</tr>
+<tr class="odd">
+<td>Semi-pro</td>
+<td>12,384</td>
+<td>749</td>
+<td>6.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Commercial hosts use the 30-night minimum at nearly 2x the rate of casual hosts. The gap from 2015–2020 — when commercial hosts ran 7–14% min_30 rates while casual hosts were near zero — is the regulatory fingerprint: commercial operators at scale were already repositioning before the rest of the market.</p>
+<p>Starting in 2021, all three host types surged simultaneously, with casual hosts actually exceeding commercial (casual peaked at 35.1% in 2022 vs ~26.5% for commercial). This spike is pandemic-driven: 2021–2022 saw a surge in remote-work demand for medium-term stays, and all hosts adapted. Casual hosts adapted more aggressively.</p>
+<p><strong>The key finding is the booking rate cross-tab:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Host Type</th>
+<th>min_30_flag</th>
+<th>Avg Booking Rate</th>
+<th>Avg Price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Casual</td>
+<td>FALSE</td>
+<td>41.9%</td>
+<td>$97</td>
+</tr>
+<tr class="even">
+<td><strong>Casual</strong></td>
+<td><strong>TRUE</strong></td>
+<td><strong>69.7%</strong></td>
+<td><strong>$81</strong></td>
+</tr>
+<tr class="odd">
+<td>Semi-pro</td>
+<td>FALSE</td>
+<td>26.4%</td>
+<td>$112</td>
+</tr>
+<tr class="even">
+<td>Semi-pro</td>
+<td>TRUE</td>
+<td>38.5%</td>
+<td>$79</td>
+</tr>
+<tr class="odd">
+<td>Commercial</td>
+<td>FALSE</td>
+<td>12.4%</td>
+<td>$148</td>
+</tr>
+<tr class="even">
+<td>Commercial</td>
+<td>TRUE</td>
+<td>6.3%</td>
+<td>$123</td>
+</tr>
+</tbody>
+</table>
+<p>Casual hosts with a 30-night minimum book at <strong>69.7%</strong> — the highest booking rate of any cell in the entire dataset — at an average price of $81. Commercial hosts with the same minimum_nights setting book at <strong>6.3%</strong> at $123. The workaround does not rescue commercial operators. A casual host who sets a 30-night minimum and prices conservatively wins the medium-term market the same way they win the short-term market. A commercial host who does the same — at higher prices — reaches the worst booking rate in the dataset.</p>
+<blockquote class="blockquote">
+<p><strong>Investor conclusion:</strong> The 30-night minimum is not a regulatory escape hatch for commercial operators. It is just another configuration where casual pricing discipline dominates. The model later confirms that <code>minimum_nights</code> as a continuous variable carries meaningful SHAP weight (#10), while the binary <code>min_30_flag</code> is absorbed and contributes near-zero independent signal (#42).</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="popincourt-catboost-model" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="popincourt-catboost-model"><span class="header-section-number">5</span> Popincourt CatBoost Model</h2>
+<section id="sec-modeloverview" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="sec-modeloverview"><span class="header-section-number">5.1</span> Model Overview</h3>
+<p>A CatBoost binary classifier was trained on 80% of the Popincourt dataset (stratified split) and evaluated on a 20% holdout. The feature set includes all key variables from the EDA — price signals, host characteristics, booking policy, review scores, geographic distances, and the Popincourt-specific features — but excludes text SVD components (which were used in Part I for Kaggle AUC maximization) to keep the model interpretable.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Holdout ROC AUC</td>
+<td><strong>0.96631</strong></td>
+</tr>
+<tr class="even">
+<td>US National Kaggle AUC (Part I)</td>
+<td>0.86071</td>
+</tr>
+<tr class="odd">
+<td>Accuracy (threshold = 0.50)</td>
+<td>0.91</td>
+</tr>
+<tr class="even">
+<td>Precision — high_booking</td>
+<td>0.88</td>
+</tr>
+<tr class="odd">
+<td>Recall — high_booking</td>
+<td>0.88</td>
+</tr>
+<tr class="even">
+<td>F1 — high_booking</td>
+<td>0.88</td>
+</tr>
+<tr class="odd">
+<td>Optimal threshold (max F1)</td>
+<td>0.54</td>
+</tr>
+<tr class="even">
+<td>Precision at 0.54</td>
+<td>0.893</td>
+</tr>
+<tr class="odd">
+<td>Recall at 0.54</td>
+<td>0.870</td>
+</tr>
+<tr class="even">
+<td>F1 at 0.54</td>
+<td>0.882</td>
+</tr>
+</tbody>
+</table>
+<p>The 0.966 AUC reflects two things: the stronger within-neighborhood signal (a single-neighborhood model faces a simpler generalization task than a national one), and the genuinely cleaner, more consistent patterns in Popincourt data. The signals documented in the EDA — price dominance, host type structure, booking policy effects — are strong enough that the model predicts with high confidence across most of the holdout. This is the right framing for the gap vs.&nbsp;the US baseline: Popincourt’s booking behavior is more predictable than the US average, which itself is evidence that the market dynamics here are structural and consistent.</p>
+</section>
+<section id="sec-shap" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="sec-shap"><span class="header-section-number">5.2</span> Feature Importance (SHAP)</h3>
+<p>SHAP values were computed on the holdout set using CatBoost’s native ShapValues implementation. The table below reports mean absolute SHAP (importance magnitude) and categorizes each feature by investor relevance.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Rank</th>
+<th>Feature</th>
+<th>Mean |SHAP|</th>
+<th>Investor-Actionable?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>host_response_rate_missing</td>
+<td>0.953</td>
+<td>No — data artifact</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>snapshot_year</td>
+<td>0.700</td>
+<td>No — temporal artifact</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>reviews_per_month</td>
+<td>0.361</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>price_per_bedroom</td>
+<td>0.314</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>log_price</td>
+<td>0.256</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>cohort_year</td>
+<td>0.239</td>
+<td>Partial</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>amenity_count</td>
+<td>0.179</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>host_acceptance_rate_missing</td>
+<td>0.157</td>
+<td>No — data artifact</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>total_cost</td>
+<td>0.151</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>minimum_nights</td>
+<td>0.134</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>host_type</td>
+<td>0.110</td>
+<td><strong>Yes — key for Q2</strong></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>longitude_cleansed</td>
+<td>0.090</td>
+<td>Weak</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>distance_to_bastille</td>
+<td>0.064</td>
+<td>Weak</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>distance_to_oberkampf</td>
+<td>0.054</td>
+<td>Weak</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>distance_to_roquette</td>
+<td>0.050</td>
+<td>Weak</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>min_30_flag</td>
+<td>0.006</td>
+<td>No — absorbed by minimum_nights</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On the top two features:</strong> <code>host_response_rate_missing</code> (#1) and <code>snapshot_year</code> (#2) are data-structure artifacts, not investor signals. <code>host_response_rate_missing = 1</code> flags listings where no response rate was recorded — these are disproportionately older established casual listings with no early tracking, and the flag is highly correlated with their high booking performance. <code>snapshot_year</code> encodes the multi-year panel structure of the dataset, including the 2020–2021 peak and the 2024 partial-year near-zero rates. Neither variable is causal. The investor-relevant ranking begins at #3.</p>
+<p><strong>On <code>log_price</code> direction:</strong> The mean SHAP direction for <code>log_price</code> is effectively zero (+0.006), because the effect is bidirectional — low prices receive large positive SHAP values and high prices receive negative ones. The EDA coefficient of −1.126 is the correct directional interpretation. The SHAP magnitude (0.256) confirms log_price is the fifth-most important driver of prediction confidence.</p>
+<p><strong>On <code>host_type</code> (#11):</strong> This is the model-level answer to Q2. After controlling for four price-related features (<code>price_per_bedroom</code>, <code>log_price</code>, <code>total_cost</code>, <code>price_tier</code>) and booking activity signals (<code>reviews_per_month</code>, <code>minimum_nights</code>), <code>host_type</code> still contributes independent SHAP signal (0.110). The commercial host underperformance is <strong>not</strong> fully explained by the fact that commercial hosts charge more. Operating style carries information beyond price.</p>
+<p><strong>On geography:</strong> All three gentrification anchor distances appear in the model (ranks 19, 24, 27), confirming they add a small but non-zero signal. This is consistent with the EDA finding: geography is not a lever, but it is not completely irrelevant either. The signal is too weak to support a location-based acquisition strategy.</p>
+<p><strong>On <code>min_30_flag</code> (#42):</strong> After <code>minimum_nights</code> is already in the model as a continuous variable, the binary 30-night flag contributes almost nothing additional. The regulatory mechanism is captured by <code>minimum_nights</code> itself. The EDA cross-tab result (casual 30-night = 69.7% booking) remains valid, but it operates through the continuous minimum_nights signal rather than requiring a separate flag in the model.</p>
+</section>
+<section id="sec-profiles" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="sec-profiles"><span class="header-section-number">5.3</span> Individual Listing Profiles</h3>
+<p>To ground the SHAP analysis in concrete investor terms, two representative listings from the holdout set were selected: the highest-probability casual+budget listing and the lowest-probability commercial+premium listing.</p>
+<p><strong>Best case — Casual host, budget tier (predicted probability: 99.8%, actual: high_booking)</strong></p>
+<p>This listing’s key characteristics: - <code>log_price = 3.61</code> → ~$37/night; <code>price_per_bedroom = 37</code>; <code>price_tier = budget</code> - <code>minimum_nights = 1</code> (fully accessible); <code>cancellation_policy = flexible</code> - <code>cohort_year = 2014</code> (established host); <code>host_type = casual</code> - <code>distance_to_bastille = 836m</code></p>
+<p>The SHAP waterfall shows every major feature pushing in the same direction. From the model’s base rate of −0.482 (log-odds), <code>price_per_bedroom</code> alone contributes +0.63, <code>price_tier = budget</code> adds +0.22, <code>minimum_nights = 1</code> adds +0.25, and <code>host_type = casual</code> adds +0.13. The final log-odds score of +6.1 corresponds to a 99.8% predicted probability. This is what the optimal listing profile looks like in Popincourt: conservatively priced, accessible, flexible, operated by an established casual host.</p>
+<p><strong>Worst case — Commercial host, premium tier (predicted probability: 0.3%, actual: low_booking)</strong></p>
+<p>This listing’s key characteristics: - <code>log_price = 4.89</code> → ~$133/night; <code>price_per_bedroom = 133</code>; <code>price_tier = premium</code> - <code>minimum_nights = 30</code> (regulatory repositioning); <code>snapshot_year = 2024</code> - <code>host_listings_count = 23</code> (heavily commercial); <code>host_type = commercial</code> - <code>amenity_count = 48</code> (over-amenitized)</p>
+<p><em>Note:</em> The single largest SHAP driver for this listing is <code>snapshot_year = 2024</code> (−1.32), a data artifact from the partial-year snapshot. Setting that aside, the structural factors stack decisively: <code>minimum_nights = 30</code> (−0.81), high <code>price_per_bedroom</code> (−0.34), <code>amenity_count = 48</code> (−0.47 — the model penalizes heavy commercial over-amenitization), <code>host_listings_count = 23</code> (−0.16), and <code>host_type = commercial</code> (−0.16). Even without the 2024 artifact, this listing’s combination of commercial scale, premium pricing, and 30-night minimum produces a predicted probability well below 10%.</p>
+</section>
+<section id="sec-threshold" class="level3" data-number="5.4">
+<h3 data-number="5.4" class="anchored" data-anchor-id="sec-threshold"><span class="header-section-number">5.4</span> Threshold Calibration</h3>
+<p>For the investor binary recommendation (acquire or do not acquire), the optimal decision threshold is <strong>0.54</strong>, which maximizes F1 on the high_booking class:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Threshold</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.50</td>
+<td>0.879</td>
+<td>0.882</td>
+<td>0.880</td>
+</tr>
+<tr class="even">
+<td><strong>0.54</strong></td>
+<td><strong>0.893</strong></td>
+<td><strong>0.870</strong></td>
+<td><strong>0.882</strong></td>
+</tr>
+<tr class="odd">
+<td>0.60</td>
+<td>0.913</td>
+<td>0.849</td>
+<td>0.880</td>
+</tr>
+</tbody>
+</table>
+<p>At threshold 0.54, the model correctly identifies 87% of high-booking listings while flagging only 11% as high-booking that are not (false positive rate on the positive class). For an investor who wants to minimize acquisitions that fail to book, thresholds above 0.54 trade recall for precision; the F1-optimal point at 0.54 balances both.</p>
+<hr>
+</section>
+</section>
+<section id="investor-recommendations" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="investor-recommendations"><span class="header-section-number">6</span> Investor Recommendations</h2>
+<section id="a.-pricing-strategy" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="a.-pricing-strategy"><span class="header-section-number">6.1</span> A. Pricing Strategy</h3>
+<p>The EDA and model consistently support a <strong>budget-to-mid price position</strong> as the conversion-friendly entry range for Popincourt. Budget listings (avg $48.60) achieve 54.3% booking; mid-tier (avg $78.90) achieves 43.4%. Premium ($167 avg) drops to 22.1%. The decline is monotonic and statistically robust across every host type and every analytical cut.</p>
+<p>Revenue maximization and booking rate maximization are not the same objective. A listing at $79/night that books 43% of nights can generate more monthly revenue than one at $167 that books 22%, depending on fixed costs. The precise crossover requires a full revenue-per-available-night calculation for a specific property. What the data clearly establishes is that <strong>conservative pricing is the lower-risk entry strategy</strong> and premium pricing carries a steep, well-documented booking cost in this market.</p>
+</section>
+<section id="b.-operating-style" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="b.-operating-style"><span class="header-section-number">6.2</span> B. Operating Style</h3>
+<p>The data consistently favors a <strong>resident-style, low-volume approach</strong> over a commercial one. Casual hosts achieve 44.2% average booking at $96 and capture 62.5% of total estimated revenue. Commercial hosts achieve 11.5% at $144 and capture 15.1% of revenue.</p>
+<p>In practical terms, this means: fewer listings operated more attentively, with genuine responsiveness and individual guest communication. <code>reviews_per_month</code> is the third-strongest investor-actionable SHAP predictor — booking frequency drives the model’s confidence in high-booking status, and it is both a cause and a consequence of the responsive, engaged operating style that casual hosts deliver more consistently.</p>
+<p>The <code>host_type</code> feature carrying independent SHAP signal (#11, 0.110) after price controls is the model-level confirmation: operating like a commercial host is predictively different from operating like a casual host, above and beyond what pricing explains.</p>
+</section>
+<section id="c.-property-selection" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="c.-property-selection"><span class="header-section-number">6.3</span> C. Property Selection</h3>
+<p>Geography does not differentiate booking outcomes within Popincourt. Spatial clustering at k=3 and k=4 produced only 4 percentage points of variation in booking rate across zones, and the correlation between cluster assignment and <code>high_booking</code> is 0.018. The three gentrification anchor distances contribute weak SHAP values (ranks 19–27). <strong>An investor should not pay a location premium within the neighborhood</strong> based on the assumption that a specific sub-zone offers structurally higher conversion.</p>
+<p>Entire-home listings are also not a differentiator — 91.5% of casual host listings are already entire homes. The investor who acquires an entire-home apartment to gain an edge over casual operators will find that casual operators are already running the same product, at lower prices, with better booking outcomes.</p>
+<p>Property selection should be driven by <strong>the characteristics that improve pricing position</strong>: room capacity relative to listing price, amenity profile appropriate to the price tier (the model penalizes amenity over-investment at commercial scale), and property type classifications that land in favorable regulatory categories.</p>
+</section>
+<section id="d.-what-to-avoid" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="d.-what-to-avoid"><span class="header-section-number">6.4</span> D. What to Avoid</h3>
+<p>The clearest losing combination in this dataset is <strong>commercial host classification paired with premium pricing</strong>. The 9.5% booking rate for commercial + premium is the worst single segment in the data, and the model’s worst-case waterfall profile shows that this combination produces a predicted probability of 0.3% — essentially no model-assigned chance of booking success.</p>
+<p><strong>The 30-night minimum is not a viable commercial alternative.</strong> Commercial hosts who set <code>minimum_nights ≥ 30</code> drop from an already-low 12.4% booking rate to 6.3%. The medium-term rental market is real in Popincourt, but casual hosts win it for the same reason they win short-term: conservative pricing at $81/night books at 70%. A commercial host at $123 for the same minimum stays falls to the worst booking rate in the dataset.</p>
+<p><strong>The commercial scale model does not recover with more listings.</strong> The temporal cohort analysis shows commercial hosts have been present since 2009–2011 and have never achieved competitive booking rates. This is 15 years of data. There is no path to commercial operator success in this market that the data has not already failed to reveal.</p>
+<hr>
+</section>
+</section>
+<section id="methodology-notes" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="methodology-notes"><span class="header-section-number">7</span> Methodology Notes</h2>
+<p><strong>Superhost data:</strong> The <code>host_is_superhost</code> variable resolves to 0 across all cleaned observations in this dataset. This appears to be a data coverage issue — the flag was affected during data processing or predates superhost certification for these listings. The feature was excluded from the model. No claims about superhost performance are made in this report.</p>
+<p><strong>2024 partial-year artifact:</strong> The <code>date</code> column spans 2015–2024. The 2024 snapshot captures listings mid-year, producing near-zero reviews and inflated prices for all host types. This artifact is the primary driver of <code>snapshot_year</code> being the second-largest SHAP feature. For investor conclusions, data from 2023 and earlier is used for trend interpretation. The 2024 data point is flagged wherever it appears.</p>
+<p><strong><code>snapshot_year</code> and <code>host_response_rate_missing</code> as model features:</strong> Both rank as the top two SHAP features globally, but neither is investor-actionable. <code>snapshot_year</code> encodes the temporal structure of the panel data including COVID disruption (2020–2021 peak) and the 2024 artifact. <code>host_response_rate_missing</code> flags listings where no response rate was recorded, which correlates with high-performing older casual listings. These features improve prediction accuracy but should not be interpreted as causal mechanisms. The investor-relevant feature ranking begins at #3 (<code>reviews_per_month</code>).</p>
+<p><strong><code>host_type</code> retroactive reclassification:</strong> Host type is classified by current <code>host_listings_count</code>, not the count at time of joining Airbnb. A host who joined in 2014 with one listing but now operates six appears as “commercial” in the 2014 cohort in the temporal analysis. This retroactive bias slightly inflates early commercial entry counts in Section 4.5, but does not change the structural conclusion — commercial hosts have always been a stable minority below 10% of cumulative hosts.</p>
+<p><strong>Revenue proxy:</strong> The revenue concentration estimates (casual 62.5%, commercial 15.1%) use <code>price × reviews_per_month</code> as a proxy. Because <code>reviews_per_month</code> counts reviews rather than actual bookings, these figures are directional estimates. The relative ordering across segments is robust given the magnitude of the differences, but the exact percentages are not precise revenue measurements.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

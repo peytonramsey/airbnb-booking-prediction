@@ -1,0 +1,4 @@
+#,Question,Finding
+Q1,Is price the primary lever controlling booking success?,"Yes. 32pp gap: budget 54.3% vs. premium 22.1%. log_price is the strongest logistic predictor (coeff −1.126, p<0.001)."
+Q2,"Does host type independently explain booking performance, or is it a proxy for pricing behavior?",Both. 6x booking gap (casual 44.2% vs. commercial 11.5%). Price partially confounds but host_type carries independent SHAP signal (#11 globally after all price features are controlled).
+Q3,Does geography within Popincourt create exploitable micro-market advantages?,No. k-means at k=3 and k=4: only 4pp variation across clusters. Correlation 0.018. Geography is not the lever.

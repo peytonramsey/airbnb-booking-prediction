@@ -1,0 +1,17 @@
+Rank,Feature,Mean |SHAP|,Investor-Actionable?
+1,host_response_rate_missing,0.953,No — data artifact
+2,snapshot_year,0.7,No — temporal artifact
+3,reviews_per_month,0.361,Yes
+4,price_per_bedroom,0.314,Yes
+5,log_price,0.256,Yes
+6,cohort_year,0.239,Partial
+7,amenity_count,0.179,Yes
+8,host_acceptance_rate_missing,0.157,No — data artifact
+9,total_cost,0.151,Yes
+10,minimum_nights,0.134,Yes
+11,host_type,0.11,Yes — key for Q2
+12,longitude_cleansed,0.09,Weak
+19,distance_to_bastille,0.064,Weak
+24,distance_to_oberkampf,0.054,Weak
+27,distance_to_roquette,0.05,Weak
+42,min_30_flag,0.006,No — absorbed by minimum_nights

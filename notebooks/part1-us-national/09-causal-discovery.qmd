@@ -1,3 +1,11 @@
+---
+title: "Part I · 09 Causal discovery"
+---
+
+**Objective:** Exploratory causal-structure learning (pcalg, bnlearn) on the cleaned training data exported by `08-catboost-final-model.qmd`, to see which relationships might be more than correlation.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 # causal discoveries made from python-catboost.qmd
 
 ```{r}
@@ -14,7 +22,7 @@ library(grf)
 
 ```{r causal-discovery-plot}
 # step 1, load data
-causal_df <- read.csv("train_clean_for_r.csv")
+causal_df <- read.csv("../../data/processed/train_clean_for_r.csv")
 colnames(causal_df)
 
 # step 2, create causal_df selecting features to test causality for
@@ -134,7 +142,7 @@ description_length and name_length are the most distinct; summary_length and nei
 ## part 2: ATE and ITE treatment effects
 
 ```{r}
-df <- read_csv("train_clean_for_r.csv")
+df <- read_csv("../../data/processed/train_clean_for_r.csv")
 
 dfbnb <- df %>%
     mutate(

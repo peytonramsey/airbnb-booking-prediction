@@ -1,0 +1,11 @@
+Metric,Value
+Holdout ROC AUC,0.96631
+US National Kaggle AUC (Part I),0.86071
+Accuracy (threshold = 0.50),0.91
+Precision — high_booking,0.88
+Recall — high_booking,0.88
+F1 — high_booking,0.88
+Optimal threshold (max F1),0.54
+Precision at 0.54,0.893
+Recall at 0.54,0.87
+F1 at 0.54,0.882

@@ -1,15 +1,36 @@
-# quarto render outputs
-*_files/
-*.html
-*.pdf
-
-# data files (too large for github)
+# Data: never committed (licensing, size, personal information)
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
 *.csv
+!reports/tables/*.csv
 *.tsv
+*.parquet
 
-# catboost training artifacts
+# Model and run artifacts
+outputs/
 catboost_info/
 *.cbm
 
-# other generated outputs
-*.md
+# Quarto render outputs
+*_files/
+notebooks/**/*.html
+notebooks/**/*.pdf
+.quarto/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Secrets / OS
+.env
+.DS_Store

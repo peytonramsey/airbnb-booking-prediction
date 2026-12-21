@@ -1,3 +1,11 @@
+---
+title: "Part I · 07 Listing description text analysis"
+---
+
+**Objective:** Explore whether description length and topics relate to booking; this informed the TF-IDF + SVD text features in the final model.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 
 ## Goal: 
 
@@ -29,11 +37,11 @@ set.seed(21)
 
 ```{r load-test-data}
 # load data using 'tidytable'
-train_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-test.csv", na = c("", "NA", "N/A", "n/a", "-"))
+train_data <- fread("../../data/raw/airbnb-project-msba-kaggle-train.csv", na = c("", "NA", "N/A", "n/a", "-"))
 glimpse(train_data)
 
 # load train data
-test_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-train.csv", na = c("", "NA", "N/A", "n/a", "-"))
+test_data <- fread("../../data/raw/airbnb-project-msba-kaggle-test.csv", na = c("", "NA", "N/A", "n/a", "-"))
 glimpse(test_data)
 ```
 

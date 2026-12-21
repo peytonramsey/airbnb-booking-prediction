@@ -1,3 +1,11 @@
+---
+title: "Part I · 02 Data loading (R)"
+---
+
+**Objective:** Load the Kaggle train and test CSVs with consistent null markers and select the columns used downstream.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 
 ```{r library-setup}
 #| output: false
@@ -29,7 +37,7 @@ set.seed(21)
 
 ```{r load-train-data}
 # load train data
-train_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-train.csv", na = c("", "NA", "N/A", "n/a", "-"))
+train_data <- fread("../../data/raw/airbnb-project-msba-kaggle-train.csv", na = c("", "NA", "N/A", "n/a", "-"))
 ```
 
 ```{r clean-train-data}
@@ -69,7 +77,7 @@ ncol(train_clean)
 
 ```{r load-test-data}
 # load data using 'tidytable'
-airbnb_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-test.csv", na = c("", "NA", "N/A", "n/a", "-"))
+airbnb_data <- fread("../../data/raw/airbnb-project-msba-kaggle-test.csv", na = c("", "NA", "N/A", "n/a", "-"))
 glimpse(airbnb_data)
 
 colSums(is.na(airbnb_data))

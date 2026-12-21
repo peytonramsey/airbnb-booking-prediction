@@ -1,0 +1,10 @@
+Host Type,Price Tier,N,Avg Booking Rate
+Casual,Budget,20889,59.1%
+Casual,Mid,22654,47.9%
+Casual,Premium,21162,25.5%
+Semi-pro,Budget,3791,39.4%
+Semi-pro,Mid,3435,28.6%
+Semi-pro,Premium,5158,17.3%
+Commercial,Budget,798,13.0%
+Commercial,Mid,1580,15.6%
+Commercial,Premium,3836,9.5%

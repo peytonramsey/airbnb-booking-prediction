@@ -1,3 +1,11 @@
+---
+title: "Part I · 06 LightGBM challenger"
+---
+
+**Objective:** Fit a LightGBM model (via tidymodels/bonsai) as a challenger to CatBoost on the same features.
+
+**Data:** see `data/README.md`. Paths are relative to this notebook.
+
 
 
 ```{r library-setup}
@@ -25,7 +33,7 @@ set.seed(21)
 
 ```{r load-test-data}
 # load data using 'tidytable'
-airbnb_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-test.csv")
+airbnb_data <- fread("../../data/raw/airbnb-project-msba-kaggle-test.csv")
 glimpse(airbnb_data)
 ```
 
@@ -73,7 +81,7 @@ glimpse(test_clean)
 
 ```{r load-train-data}
 # load train data
-train_data <- fread("C:\\Users\\ramse\\msba-courses\\ds 810\\data\\airbnb-project-msba-kaggle-train.csv")
+train_data <- fread("../../data/raw/airbnb-project-msba-kaggle-train.csv")
 ```
 
 ```{r clean-train-data}
@@ -405,7 +413,7 @@ submission <- bind_cols(
     test_preds %>% select(.pred_1)
 ) %>% rename(high_booking = .pred_1)
 
-write_csv(submission, "submission.csv")
+write_csv(submission, "../../outputs/submission.csv")
 ```
 
 ```{r}
@@ -478,3 +486,8 @@ cat_summary <- map_dfr(cat_features, function(f) {
 print(cat_summary, n = Inf, width = Inf)
 
 ```
+
+
+## Conclusion
+
+CatBoost was kept as the final model for its native handling of the many categorical features.
