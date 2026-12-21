@@ -147,7 +147,7 @@ The 30-night workaround doesn't rescue commercial hosts either. They use it more
 
 High-booking and high-price listings are scattered, not clustered. K-means on location (k = 3 and 4) gives about 4 points of booking variation between clusters and a 0.018 correlation with the target.
 
-*The original R charts in this section from the analysis, so their styling differs from the rest of the README.*
+*The R charts in this section are the original renders from the analysis, so their styling differs from the rest of the README.*
 
 ### Investor recommendations (from the final report)
 
